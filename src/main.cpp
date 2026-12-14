@@ -157,7 +157,7 @@ void loop()
     if (despertar)
     {
       despertar = false;
-      noTone(pinBuzzer);
+      ledcWrite(canalBuzzer, 0); // silêncio
 
       Serial.println("Alarme desligado!");
     }
@@ -193,8 +193,8 @@ void loop()
   if (despertar)
   {
     unsigned long agora = millis();
-    unsigned long espera = buzzerLigado ? tempoLigado : tempoDesligado;
-
+    unsigned long espera = 500;
+    
     if (agora - ultimoToque >= espera)
     {
       ultimoToque = agora;
@@ -558,6 +558,7 @@ void retornoMqtt(char *topic, byte *payload, unsigned int lenght)
   if (doc["tipo"] == "HORARIO_MEDICAMENTO")
   {
     despertar = true;
+    Serial.println("Despertar");
   }
 
   if (doc["tipo"] == "ALTERACAO_SENSOR" && doc["mensagem"] == "Medicamento ausente")
